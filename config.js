@@ -8,7 +8,7 @@ var CONFIG = {
   APP_NAME: "[CRM NAME]",
   VERSION: "v0.1 build (2026-12-06)",
   TEAM_CODE: "TEAM2027",            /* soft gate only, not security */
-  GOOGLE_CLIENT_ID: "",             /* empty = Google Drive sync hidden (decide hosting first) */
+  GOOGLE_CLIENT_ID: "374177565654-vg7o3sukj42nnojtj126j58ajlo94nrt.apps.googleusercontent.com", /* Property CRM project (separate from WST). Empty = Drive sync hidden */
   QUICKSTART_URL: "",               /* link to the agent Quick Start page, once hosted */
   SHARE_URL: "https://axtoncoway.github.io/property-crm/",                    /* public address of the app once hosted; used in the team join link */
   TZ: "Asia/Kuala_Lumpur"
