@@ -10,7 +10,7 @@ var CONFIG = {
   TEAM_CODE: "TEAM2027",            /* soft gate only, not security */
   GOOGLE_CLIENT_ID: "",             /* empty = Google Drive sync hidden (decide hosting first) */
   QUICKSTART_URL: "",               /* link to the agent Quick Start page, once hosted */
-  SHARE_URL: "",                    /* public address of the app once hosted; used in the team join link */
+  SHARE_URL: "https://axtoncoway.github.io/property-crm/",                    /* public address of the app once hosted; used in the team join link */
   TZ: "Asia/Kuala_Lumpur"
 };
 
