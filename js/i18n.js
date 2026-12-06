@@ -170,6 +170,12 @@ const en = {
   s_erase: "Erase everything", s_erase_btn: "Erase all data on this phone", erase_confirm: "This deletes all contacts, deals and settings on this phone. It cannot be undone. Save a backup first.",
   del_confirm: "Delete this deal? This cannot be undone.", del_c_confirm: "Delete this contact and their deals? This cannot be undone.",
   sy_need: "Google Drive sync needs you to sign in again. Tap here.", sy_done: "Synced with Google Drive.", sy_err: "Sync failed. Your data is safe on this phone.",
+  sy_title: "☁️ Google Drive sync", sy_intro: "Sign in once with your own Google account. Your data is saved to a hidden app folder in your own Google Drive, so a new phone or computer signed in to the same account gets it back. Only you can see it.",
+  sy_connect: "Sign in with Google to turn on sync", sy_same: "⚠️ Use the same Google account on every phone and computer.",
+  sy_on: "✅ Sync is on", sy_acct: "Account: {e}", sy_last: "Last synced: {d}", sy_never: "Not synced yet",
+  sy_now: "Sync now", sy_off: "Turn off sync", sy_off_q: "This phone will stop syncing. The copy in your Google Drive is kept. Turn off?", sy_off_done: "Sync turned off",
+  sy_inapp: "Google sign-in doesn't work inside WhatsApp or Facebook. Open the app from the home-screen icon or your browser.",
+  sy_wrong: "This Google account is different from the one used before ({a}). Switch to {b}?", sy_switch: "Use this account",
   /* gate & onboarding */
   g_sub: "Follow-up CRM for property agents.", g_code: "Team code", g_code_h: "Ask your team leader.", g_wrong: "Wrong code.", enter: "Enter",
   o_title: "Welcome 👋", o_sub: "Set up in one minute.", o_steps: ["Add leads as you get them — 3 taps.", "Every morning, open Today and send what's due.", "Move deals forward with one tap; the CRM reminds you of the rest."], o_start: "Start"
@@ -336,6 +342,12 @@ const zh = {
   s_erase: "清除全部", s_erase_btn: "清除这部手机上的所有资料", erase_confirm: "这会删除这部手机上所有联系人、交易和设置，无法恢复。请先备份。",
   del_confirm: "删除这个交易？无法恢复。", del_c_confirm: "删除这个联系人及其交易？无法恢复。",
   sy_need: "Google Drive 同步需要重新登录。点这里。", sy_done: "已和 Google Drive 同步。", sy_err: "同步失败。你的资料仍安全存在手机。",
+  sy_title: "☁️ Google Drive 同步", sy_intro: "用你自己的 Google 账号登录一次。资料会存到你自己 Google Drive 里的隐藏 App 文件夹，换手机或用电脑登录同一个账号就能取回。只有你看得到。",
+  sy_connect: "用 Google 登录，开启同步", sy_same: "⚠️ 每台手机和电脑都要用同一个 Google 账号。",
+  sy_on: "✅ 同步已开启", sy_acct: "账号：{e}", sy_last: "上次同步：{d}", sy_never: "还没同步过",
+  sy_now: "立即同步", sy_off: "关闭同步", sy_off_q: "这台手机将停止同步。Google Drive 里的资料会保留。确定关闭？", sy_off_done: "已关闭同步",
+  sy_inapp: "在 WhatsApp 或 Facebook 里面不能登录 Google。请从主屏幕图标或浏览器打开。",
+  sy_wrong: "这个 Google 账号和之前用的不一样（之前：{a}）。确定改用 {b}？", sy_switch: "改用这个账号",
   g_sub: "房产经纪跟进 CRM。", g_code: "团队代码", g_code_h: "问你的组长。", g_wrong: "代码错误。", enter: "进入",
   o_title: "欢迎 👋", o_sub: "一分钟完成设置。", o_steps: ["有新客户就加——3 下点击。", "每天早上打开今天，发送到期的信息。", "一键推进交易；其他的 CRM 会提醒你。"], o_start: "开始"
 };
@@ -499,6 +511,12 @@ const ms = {
   s_erase: "Padam semua", s_erase_btn: "Padam semua data di telefon ini", erase_confirm: "Ini memadam semua kenalan, urusan dan tetapan di telefon ini. Tidak boleh dibatalkan. Simpan sandaran dahulu.",
   del_confirm: "Padam urusan ini? Tidak boleh dibatalkan.", del_c_confirm: "Padam kenalan ini dan urusannya? Tidak boleh dibatalkan.",
   sy_need: "Segerak Google Drive perlukan anda log masuk semula. Tekan di sini.", sy_done: "Disegerak dengan Google Drive.", sy_err: "Segerak gagal. Data anda selamat di telefon ini.",
+  sy_title: "☁️ Segerak Google Drive", sy_intro: "Log masuk sekali dengan akaun Google anda sendiri. Data disimpan dalam folder aplikasi tersembunyi di Google Drive anda, jadi telefon atau komputer baharu dengan akaun yang sama boleh mendapatkannya semula. Hanya anda boleh melihatnya.",
+  sy_connect: "Log masuk dengan Google untuk hidupkan segerak", sy_same: "⚠️ Guna akaun Google yang sama di setiap telefon dan komputer.",
+  sy_on: "✅ Segerak hidup", sy_acct: "Akaun: {e}", sy_last: "Segerak terakhir: {d}", sy_never: "Belum disegerakkan",
+  sy_now: "Segerak sekarang", sy_off: "Matikan segerak", sy_off_q: "Telefon ini akan berhenti segerak. Salinan dalam Google Drive anda dikekalkan. Matikan?", sy_off_done: "Segerak dimatikan",
+  sy_inapp: "Log masuk Google tidak berfungsi dalam WhatsApp atau Facebook. Buka aplikasi dari ikon skrin utama atau pelayar anda.",
+  sy_wrong: "Akaun Google ini berbeza daripada yang digunakan sebelum ini ({a}). Tukar kepada {b}?", sy_switch: "Guna akaun ini",
   g_sub: "CRM susulan untuk ejen hartanah.", g_code: "Kod pasukan", g_code_h: "Tanya ketua pasukan anda.", g_wrong: "Kod salah.", enter: "Masuk",
   o_title: "Selamat datang 👋", o_sub: "Sedia dalam satu minit.", o_steps: ["Tambah prospek sebaik dapat — 3 tekan.", "Setiap pagi, buka Hari ini dan hantar yang perlu.", "Gerakkan urusan dengan satu tekan; CRM ingatkan yang lain."], o_start: "Mula"
 };

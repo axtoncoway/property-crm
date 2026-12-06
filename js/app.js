@@ -990,6 +990,7 @@ function viewSettings() {
   ARR.forEach(k => { o.settings[k + "Txt"] = (set[k] || []).join(", "); });
   let h = subHeader(t("m_settings"));
   h += card(formHtml(settingsFields(), o) + btn("saveSettings", esc(t("save")), "primary block"));
+  h += syncCard();
   h += card("<h3>" + esc(t("s_backup")) + '</h3><p class="small muted">' + esc(t("s_backup_h")) + '</p><div class="btnrow">' + btn("exportJson", esc(t("s_export"))) + btn("importOpen", esc(t("s_import"))) + "</div>" + (DB.lastBackup ? '<p class="small">' + esc(t("s_last_backup", { d: fd(DB.lastBackup) })) + "</p>" : "") +
     '<input type="file" id="ifile" accept=".json,application/json" hidden data-ch="ifile">');
   h += card("<h3>" + esc(t("s_demo")) + '</h3><p class="small muted">' + esc(t("s_demo_h")) + '</p><div class="btnrow">' + ["Aisyah", "Bala", "Chong", "Daniel"].map((n, i) => btn("demo", esc(t("demo_ren")) + " · " + n, "small", dat({ v: "ren", i: i }))).join("") + btn("demo", esc(t("demo_leader")), "", dat({ v: "leader" })) + btn("clearDemo", esc(t("clear_demo")), "ghost") + "</div>");
@@ -1099,6 +1100,26 @@ async function syncNow(interactive) {
   } catch (e) { DB.sync.state = e.message === "need" ? "need" : "err"; saveLocal(); if (interactive) toast(t("sy_err")); }
   SYNCING = false;
 }
+
+const INAPP = /FBAN|FBAV|Instagram|WhatsApp|Line\//i.test(navigator.userAgent || "");
+function syncCard() {
+  if (!SYNC_OK) return "";
+  let h = "<h3>" + esc(t("sy_title")) + '</h3><p class="small muted">' + esc(t("sy_intro")) + "</p>";
+  if (!DB.sync.on) h += btn("syncConnect", esc(t("sy_connect")), "primary block");
+  else h += '<p class="sp"><b>' + esc(t("sy_on")) + "</b>" + (DB.sync.email ? " · " + esc(t("sy_acct", { e: DB.sync.email })) : "") + '</p><p class="small">' + esc(DB.sync.last ? t("sy_last", { d: fd(String(DB.sync.last).slice(0, 10)) }) : t("sy_never")) + "</p>" +
+    '<div class="btnrow">' + btn("syncGo", esc(t("sy_now")), "primary") + btn("syncOffAsk", esc(t("sy_off"))) + "</div>";
+  return card(h + '<p class="small" style="margin:10px 0 0">' + esc(t("sy_same")) + "</p>");
+}
+/* first sign-in on this device: find out which Google account, then sync */
+function syncConnect() {
+  if (INAPP) { toast(t("sy_inapp")); return; }
+  getToken(true).then(tok => fetch(GAPI + "/about?fields=user(emailAddress)", { headers: { Authorization: "Bearer " + tok } }).then(r => r.json()).catch(() => ({}))).then(j => {
+    const em = (j && j.user && j.user.emailAddress) || "", prev = DB.sync.email;
+    const go = () => { DB.sync.on = true; DB.sync.email = em || prev || ""; saveLocal(); syncNow(true).then(() => render(true)); };
+    if (prev && em && prev !== em) confirmBox(t("sy_wrong", { a: prev, b: em }), t("sy_switch"), go); else go();
+  }).catch(() => toast(t("sy_err")));
+}
+function syncOff() { DB.sync.on = false; DB.sync.pend = 0; DB.sync.state = ""; TOK = null; try { localStorage.removeItem(TOKKEY); } catch (e) { /* ignore */ } clearTimeout(SYNC_T); saveLocal(); toast(t("sy_off_done")); render(true); }
 
 /* ---------------------------------------------------------------- actions */
 const ds = el => el.dataset;
@@ -1225,7 +1246,7 @@ const ACT = {
   demo: el => { loadDemo(ds(el).v, ds(el).i); STACK = []; drawSheet(); S.tab = "today"; S.more = null; render(); },
   clearDemo: () => { clearDemo(); render(); },
   eraseAll: () => confirmBox(t("erase_confirm"), t("s_erase_btn"), () => { localStorage.removeItem(KEY); DB = E.blank(); resnap(); closeSheet(); }, true),
-  syncGo: () => syncNow(true)
+  syncGo: () => syncNow(true), syncConnect: () => syncConnect(), syncOffAsk: () => confirmBox(t("sy_off_q"), t("sy_off"), syncOff)
 };
 function apFields() { return [{ k: "at", ty: "datetime", lab: t("date_time"), req: true }, { k: "kind", ty: "sel", lab: t("ap_kind"), blank: false, opts: opts(["showflat", "viewing", "meeting", "call"], "ap_") }, { k: "place", ty: "text", lab: t("place") }]; }
 function apAdd(id, adv) { const d = Dl(id), p = P(d.projectId); openSheet(t("appt_new"), () => formHtml(apFields(), { at: E.addDays(td(), 1) + "T11:00:00", kind: d.kind === "new" ? "showflat" : "viewing", place: p && p.showflat ? p.showflat.addr : "" }) + btn("apSave", esc(t("save")), "primary block", dat({ id: id, adv: adv ? "1" : "" })), "ap"); }
